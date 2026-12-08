@@ -7,6 +7,7 @@ import { getCollection, render } from 'astro:content';
 import Uklad from '../../layouts/Uklad.astro';
 import Naglowek from '../../components/Naglowek.astro';
 import Stopka from '../../components/Stopka.astro';
+import { sierotki } from '../../lib/sierotki.mjs';
 
 export async function getStaticPaths() {
   const projekty = await getCollection('projekty', (p) => Boolean(p.data.plansze?.length));
@@ -23,16 +24,16 @@ const { Content } = await render(projekt);
   <main id="tresc" class="projekt kontener">
     <header class="glowka">
       <a class="powrot" href="/#projekty">Wszystkie projekty</a>
-      <h1 class="tytul">{data.tytul}</h1>
+      <h1 class="tytul">{sierotki(data.tytul)}</h1>
 
       <dl class="meta">
         <div class="meta-typ">
           <dt>Typ</dt>
-          <dd>{data.typ}</dd>
+          <dd>{sierotki(data.typ)}</dd>
         </div>
         <div class="meta-zakres">
           <dt>Zakres</dt>
-          <dd>{data.zakres}</dd>
+          <dd>{sierotki(data.zakres)}</dd>
         </div>
         {
           data.rok && (
@@ -46,7 +47,7 @@ const { Content } = await render(projekt);
     </header>
 
     <section class="opis" aria-label="Opis projektu">
-      {data.haslo && <p class="haslo">{data.haslo}</p>}
+      {data.haslo && <p class="haslo">{sierotki(data.haslo)}</p>}
       <div class="tekst">
         <Content />
       </div>
@@ -56,7 +57,27 @@ const { Content } = await render(projekt);
       {
         data.plansze?.map((plansza) => (
           <figure class="plansza">
-            {plansza.wideo ? (
+            {plansza.filmy ? (
+              // Rząd filmów (np. z kolejnych edycji): ta sama wysokość, szerokość wg proporcji, bez przycinania.
+              // Każdy film rusza dopiero po kliknięciu, z dźwiękiem.
+              <div class="filmy">
+                {plansza.filmy.map((film) => (
+                  <div class="filmy-element" style={`--proporcje: ${film.proporcje}`}>
+                    <div class="film">
+                      <video
+                        src={film.wideo}
+                        poster={film.plakat}
+                        aria-label={film.alt}
+                        controls
+                        playsinline
+                        preload="none"
+                      />
+                    </div>
+                    {film.podpis && <p class="filmy-podpis">{film.podpis}</p>}
+                  </div>
+                ))}
+              </div>
+            ) : plansza.wideo ? (
               plansza.petla ? (
                 // Krótka animacja: gra sama (wyciszona) tylko na ekranie; skrypt wideo.ts
                 // dodaje pauzę i wyłącza autoodtwarzanie przy prefers-reduced-motion
@@ -94,14 +115,15 @@ const { Content } = await render(projekt);
                 <div
                   class="piksele"
                   data-piksele="przewijanie"
-                  style={plansza.proporcje ? `--proporcje: ${plansza.proporcje}` : undefined}
+                  // Proporcje ramki = proporcje pliku (chyba że w .md podano inne), więc plansza nigdy nie jest przycinana
+                  style={`--proporcje: ${plansza.proporcje ?? `${plansza.obraz.width} / ${plansza.obraz.height}`}`}
                 >
                   {/* Plansze mają 3200 px: ekrany Retina dostają wersję 2400/3200, więc krawędzie są ostre */}
                   <Image
                     src={plansza.obraz}
                     alt={plansza.alt}
                     widths={[800, 1200, 1600, 2400, 3200]}
-                    quality={85}
+                    quality={90}
                     sizes="(min-width: 1700px) 1600px, 94vw"
                     loading="lazy"
                   />
@@ -109,7 +131,7 @@ const { Content } = await render(projekt);
                 </div>
               )
             )}
-            {plansza.podpis && <figcaption>{plansza.podpis}</figcaption>}
+            {plansza.podpis && <figcaption>{sierotki(plansza.podpis)}</figcaption>}
           </figure>
         ))
       }
@@ -236,6 +258,42 @@ const { Content } = await render(projekt);
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Rząd filmów: flex-grow = proporcje (szerokość / wysokość), więc wszystkie mają tę samą wysokość */
+  .filmy {
+    display: flex;
+    gap: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+  }
+
+  .filmy-element {
+    flex: calc(var(--proporcje)) 1 0;
+    min-width: 0;
+  }
+
+  .filmy .film {
+    aspect-ratio: var(--proporcje);
+  }
+
+  .filmy-podpis {
+    margin-top: 0.625rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Telefon: filmy jeden pod drugim (pionowy 9:16 węższy, żeby nie zajął kilku ekranów) */
+  @media (max-width: 899px) {
+    .filmy {
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .filmy-element {
+      flex: none;
+    }
+
+    .filmy-element[style*='9 / 16'] .film {
+      width: 75%;
+    }
   }
 
   /* Przycisk pauzy na zapętlonej animacji (wymóg dostępności: ruch dłuższy niż 5 s musi dać się zatrzymać) */

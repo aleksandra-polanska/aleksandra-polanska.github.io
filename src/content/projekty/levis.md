@@ -4,7 +4,7 @@ sekcja: kampanie
 kolejnosc: 1
 typ: Kampania koncepcyjna (OOH / Digital)
 zakres: Big Idea, organizacja i realizacja dedykowanej sesji zdjęciowej, zaawansowana postprodukcja i fotomontaż.
-# PODMIEŃ: rok realizacji, np. rok: 2024
+rok: 2024
 # Okładka (podgląd przy kursorze i obraz w wierszu na telefonie) = wizualizacja bilbordu na Times Square
 okladka: ../../assets/projekty/levis/okladka-times-square.png
 alt: "Wizualizacja bilbordu kampanii Levi’s „Some Things Never Change” nad ulicą w Nowym Jorku, przed nim przechodnie na pasach"

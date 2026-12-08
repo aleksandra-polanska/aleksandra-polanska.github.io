@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
-<!-- PODMIEŃ: placeholder, zamień na prawdziwe zdjęcie (JPG/PNG) i zaktualizuj ścieżkę w pliku projektu -->
-<defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e6e6"/><stop offset="1" stop-color="#8f8f8f"/></linearGradient></defs>
-<rect width="1600" height="1200" fill="url(#t)"/>
-<rect x="-13" y="-50" width="736" height="447" fill="#c4c4c4"/><rect x="277" y="-28" width="721" height="562" fill="#3d3d3d"/><circle cx="1494" cy="847" r="245" fill="#6e6e6e"/><rect x="1103" y="516" width="336" height="377" fill="#c4c4c4"/><rect x="819" y="293" width="511" height="270" fill="#f5f5f5"/><circle cx="512" cy="911" r="353" fill="#1a1a1a"/><circle cx="1435" cy="596" r="244" fill="#f5f5f5"/>
-<rect x="32" y="1112" width="408" height="56" fill="#000"/>
-<text x="56" y="1149" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#fff">Okładka: Hip-hopowy Kemp</text>
-</svg>

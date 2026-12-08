@@ -15,7 +15,8 @@ const projekty = defineCollection({
       kolejnosc: z.number(),
       typ: z.string(),
       zakres: z.string(),
-      rok: z.number().optional(),
+      // Rok albo zakres lat, np. 2025 lub "2024–2026"
+      rok: z.union([z.number(), z.string()]).optional(),
       okladka: image(),
       alt: z.string(),
       // Link do case study na Behance (używany, gdy projekt nie ma własnej podstrony)
@@ -25,7 +26,8 @@ const projekty = defineCollection({
       // Opis projektu = zwykły tekst pod nagłówkiem (---) w pliku .md.
       haslo: z.string().optional(), // duże zdanie otwierające podstronę
       // Plansze i filmy na podstronie, w kolejności z pliku .md.
-      // Każdy element to ALBO obraz (pole „obraz”), ALBO film (pole „wideo”).
+      // Każdy element to ALBO obraz (pole „obraz”), ALBO film (pole „wideo”),
+      // ALBO rząd kilku filmów obok siebie (pole „filmy”, np. filmy z kolejnych edycji).
       plansze: z
         .array(
           z
@@ -40,9 +42,22 @@ const projekty = defineCollection({
               alt: z.string(), // przy filmie: krótki opis tego, co na nim widać
               podpis: z.string().optional(), // drobny tekst pod planszą (np. zastrzeżenie o prawach)
               proporcje: z.string().optional(), // np. "16 / 9" dla plakatu; domyślnie 4 / 3 (plansza)
+              // Rząd filmów: każdy ze swoim plakatem, podpisem (np. rokiem) i proporcjami (np. "4 / 5", "9 / 16").
+              // Filmy mają tę samą wysokość, a szerokość dopasowuje się do proporcji, więc nic nie jest przycinane.
+              filmy: z
+                .array(
+                  z.object({
+                    wideo: z.string(),
+                    plakat: z.string().optional(),
+                    alt: z.string(),
+                    podpis: z.string().optional(),
+                    proporcje: z.string().default('16 / 9'),
+                  }),
+                )
+                .optional(),
             })
-            .refine((p) => Boolean(p.obraz) !== Boolean(p.wideo), {
-              message: 'Każda plansza potrzebuje albo pola „obraz”, albo „wideo” (nie obu naraz).',
+            .refine((p) => [p.obraz, p.wideo, p.filmy].filter(Boolean).length === 1, {
+              message: 'Każda plansza potrzebuje dokładnie jednego z pól: „obraz”, „wideo” albo „filmy”.',
             }),
         )
         .optional(),

@@ -4,7 +4,7 @@ sekcja: kampanie
 kolejnosc: 2
 typ: Strategia komunikacji i rebranding, projekt zespołowy
 zakres: Analiza barier i insightów, wyznaczenie zadań komunikacyjnych oraz dobór kanałów (TikTok, OOH, digital).
-# PODMIEŃ: rok realizacji
+rok: 2024
 # Okładka (podgląd przy kursorze i obraz w wierszu na telefonie) = bilbord z nowym logo
 okladka: ../../assets/projekty/zywe-granie/okladka-bilbord.jpg
 alt: "Wizualizacja bilbordu na budynku: logo Żywe Granie 2024 i zdjęcie artystów (Daria Zawiałow, Mrozu, Kacperczyk) na tle zachodu słońca"

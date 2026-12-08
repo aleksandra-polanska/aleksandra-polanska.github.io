@@ -1,15 +1,15 @@
 ---
 tytul: "Winnica Equus – redesign marki"
 sekcja: branding
-kolejnosc: 3
+kolejnosc: 4
 typ: Branding & packaging
 zakres: Redesign logo, storytelling marki, projekt spójnej linii etykiet win oraz materiałów wizerunkowych.
-# PODMIEŃ: rok realizacji (na Behance opublikowane 2025-02-14)
+rok: 2023
 # Okładka (podgląd przy kursorze i obraz w wierszu na telefonie) = butelka i torba
 okladka: ../../assets/projekty/winnica-equus/okladka-torba.jpg
 alt: "Butelka czerwonego wina Magnesia Prestige z etykietą z przeszkodą jeździecką obok papierowej torby na wino z logo Equus"
 link: "https://www.behance.net/gallery/219213777/WINNICA-EQUUS-Redesign-logo-i-wybranych-etykiet"
-# PODMIEŃ (jeśli wolisz inne): hasło = zdanie z pierwszego slajdu projektu
+# Hasło = zdanie z pierwszego slajdu projektu
 # \u00A0 = twarda spacja, żeby „z” nie zostało samo na końcu linii
 haslo: "Łączymy pasję z\u00A0przyjemnością życia."
 # Teksty na planszach przepisane ze slajdów.

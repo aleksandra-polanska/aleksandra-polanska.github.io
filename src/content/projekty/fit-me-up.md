@@ -4,12 +4,12 @@ sekcja: branding
 kolejnosc: 1
 typ: Branding, motion design
 zakres: Koncept, animacja UI i motion design, copywriting, spójna identyfikacja wizualna (digital & OOH).
-# PODMIEŃ: rok realizacji
+rok: 2024
 # Okładka (podgląd przy kursorze i obraz w wierszu na telefonie) = bilbordy z kampanii
 okladka: ../../assets/projekty/fit-me-up/okladka-bilbordy.png
 alt: "Dwa plakaty Fit Me Up na ogrodzeniu w mieście: dziewczyna w okularach-kwiatkach z hasłem „Shop online like a pro” i uśmiechnięta kobieta z hasłem „Try on clothes online and look fabulous”"
 link: "https://www.behance.net/gallery/218046389/FIT-ME-UP-Explainer-animation-logo"
-# PODMIEŃ (jeśli wolisz inne): hasło = tłumaczenie tekstu z plakatu
+# Hasło = tłumaczenie tekstu z plakatu
 haslo: "Przymierzaj ubrania online i wyglądaj zjawiskowo."
 plansze:
   # 1. Film promocyjny (explainer), z muzyką, włączany kliknięciem

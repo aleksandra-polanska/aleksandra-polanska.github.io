@@ -64,6 +64,9 @@ body {
   line-height: 1.5;
   font-feature-settings: 'ss01';
   -webkit-font-smoothing: antialiased;
+  /* Piksele wychodzące poza ekran (np. przy portrecie w wąskim oknie) nie dodają przewijania w bok.
+     „clip” zamiast „hidden”, żeby nie psuć position: sticky */
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
 }
 
@@ -181,7 +184,11 @@ img {
 }
 
 /* Sekcje z dużym odstępem u góry: po kliknięciu w menu nagłówek sekcji ląduje tuż pod nawigacją */
-#o-mnie,
 #projekty {
   scroll-margin-top: calc(5rem - var(--odstep-sekcji));
+}
+
+/* „O mnie” = imię w hero: nad nim trochę światła pod nawigacją, poniżej bio i narzędzia */
+#o-mnie {
+  scroll-margin-top: calc(4.5rem + clamp(1.5rem, 3vw, 4rem));
 }

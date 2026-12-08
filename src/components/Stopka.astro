@@ -2,28 +2,35 @@
 // Stopka / kontakt na grafitowym tle.
 // Górna krawędź jest prosta, ale gdy zbliżysz do niej kursor, „wyrastają” z niej piksele
 // (kolumny kwadratów 16 px), które po chwili opadają z powrotem.
-// PODMIEŃ: prawdziwe adresy
-const email = 'PODMIEN@example.com';
-const linkedin = '#';
+const email = 'olapolanska741@gmail.com';
+const linkedin = 'https://www.linkedin.com/in/aleksandra-polanska';
+// CV w public/cv/. Przy podmianie pliku nadaj mu nową nazwę (np. …-cv-2027.pdf), żeby nikt nie dostał starej wersji z pamięci przeglądarki
+const cv = '/cv/aleksandra-polanska-cv.pdf';
 ---
 
 <footer id="kontakt" class="stopka" aria-labelledby="kontakt-naglowek">
   <canvas class="krawedz" data-krawedz aria-hidden="true"></canvas>
 
   <div class="tlo kontener">
-    <h2 id="kontakt-naglowek" class="haslo">
-      Zróbmy razem coś fajnego <span class="usmiech">ツ</span>
-    </h2>
+    <div class="gora">
+      <h2 id="kontakt-naglowek" class="haslo">
+        Zróbmy razem coś fajnego <span class="usmiech">ツ</span>
+      </h2>
 
+      <!-- Biały przycisk z „pikselowymi” schodkowymi rogami, jak krawędź stopki -->
+      <a class="cv" href={cv} target="_blank" rel="noopener">
+        Zobacz też moje CV<span class="wizualnie-ukryte"> (PDF, otwiera się w nowej karcie)</span>
+      </a>
+    </div>
+
+    <!-- Kontakt i prawa autorskie w jednym lekkim wierszu, zwykłym rozmiarem tekstu -->
     <div class="dane">
-      <p class="zaproszenie">Pozostańmy w kontakcie</p>
       <ul class="linki">
         <li><a href={`mailto:${email}`}>{email}</a></li>
         <li><a href={linkedin}>LinkedIn</a></li>
       </ul>
+      <p class="prawa">© 2026 Aleksandra Polańska</p>
     </div>
-
-    <p class="prawa">© 2026 Aleksandra Polańska</p>
   </div>
 </footer>
 
@@ -50,14 +57,84 @@ const linkedin = '#';
     padding-top: clamp(3rem, 2rem + 4vw, 6rem);
     padding-bottom: 2rem;
     display: grid;
-    gap: clamp(2.5rem, 2rem + 3vw, 5rem);
+    gap: clamp(2.5rem, 2rem + 2.5vw, 4rem);
   }
 
+  /* Nagłówek mniejszy i lżejszy niż tytuły sekcji: stopka ma być spokojnym zakończeniem */
   .haslo {
-    font-size: clamp(2.25rem, 1.2rem + 4.2vw, 5.5rem);
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem);
+    font-weight: 450;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  /* Hasło po lewej, przycisk CV po prawej (na wąskim ekranie pod hasłem) */
+  .gora {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.75rem 3rem;
+  }
+
+  /* Przycisk CV: białe tło przycięte schodkami po 4 px (jak piksele krawędzi stopki).
+     Tło jest w ::before, żeby obrys fokusu (klawiatura) nie był przycinany. */
+  .cv {
+    --p: 4px;
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    padding: 0.875rem 1.5rem;
+    color: var(--grafit);
     font-weight: 500;
-    line-height: 0.95;
-    letter-spacing: -0.045em;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cv::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--biel);
+    clip-path: polygon(
+      0 calc(var(--p) * 2), var(--p) calc(var(--p) * 2), var(--p) var(--p), calc(var(--p) * 2) var(--p), calc(var(--p) * 2) 0,
+      calc(100% - var(--p) * 2) 0, calc(100% - var(--p) * 2) var(--p), calc(100% - var(--p)) var(--p), calc(100% - var(--p)) calc(var(--p) * 2), 100% calc(var(--p) * 2),
+      100% calc(100% - var(--p) * 2), calc(100% - var(--p)) calc(100% - var(--p) * 2), calc(100% - var(--p)) calc(100% - var(--p)), calc(100% - var(--p) * 2) calc(100% - var(--p)), calc(100% - var(--p) * 2) 100%,
+      calc(var(--p) * 2) 100%, calc(var(--p) * 2) calc(100% - var(--p)), var(--p) calc(100% - var(--p)), var(--p) calc(100% - var(--p) * 2), 0 calc(100% - var(--p) * 2)
+    );
+  }
+
+  /* Po najechaniu tło jaśnieje do szarego, a schodki na rogach rosną skokowo (4 → 8 px) */
+  @property --p {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 4px;
+  }
+
+  .cv {
+    transition: --p 0.24s steps(2);
+  }
+
+  .cv:hover,
+  .cv:focus-visible {
+    --p: 8px;
+  }
+
+  .cv:hover::before {
+    background: var(--mgla);
+  }
+
+  .cv:focus-visible {
+    outline: 2px solid var(--biel);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cv {
+      transition: none;
+    }
   }
 
   /* Znak ツ pochodzi z innego fontu (Instrument Sans go nie ma): bez ściśniętych odstępów */
@@ -73,13 +150,8 @@ const linkedin = '#';
     justify-content: space-between;
     align-items: baseline;
     gap: 1rem 3rem;
-    font-size: var(--lead);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-
-  .zaproszenie {
-    color: var(--szary-na-grafit);
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
   }
 
   .linki {
@@ -94,7 +166,7 @@ const linkedin = '#';
   }
 
   .linki a:hover {
-    text-decoration-thickness: 3px;
+    text-decoration-thickness: 2px;
   }
 
   .prawa {

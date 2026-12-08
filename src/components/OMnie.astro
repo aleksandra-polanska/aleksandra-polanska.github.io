@@ -1,5 +1,7 @@
 ---
 // O mnie: duże zdanie + reszta bio i narzędzia
+import { sierotki } from '../lib/sierotki.mjs';
+
 const narzedzia = [
   'Premiere Pro',
   'After Effects',
@@ -16,19 +18,16 @@ const narzedzia = [
 ];
 ---
 
-<section id="o-mnie" class="o-mnie kontener" aria-labelledby="o-mnie-naglowek">
+<section class="o-mnie kontener" aria-labelledby="o-mnie-naglowek">
   <h2 id="o-mnie-naglowek" class="wizualnie-ukryte">O mnie</h2>
 
   <p class="lead">
-    Przekuwam idee w kreacje. Łączę projektowanie wizualne z narzędziami generative AI w tworzeniu
-    spójnych kampanii i&nbsp;angażującego contentu.
+    {sierotki('Przekuwam idee w kreacje. Łączę tradycyjne projektowanie wizualne z narzędziami generative AI w tworzeniu spójnych kampanii i angażującego contentu.')}
   </p>
 
   <div class="szczegoly">
     <p>
-      Z wykształcenia jestem graficzką i specjalistką ds. komunikacji. Dzięki doświadczeniu w pracy
-      agencyjnej i jako freelancer opiekuję się pełnym procesem twórczym. W projektowaniu komunikacji
-      największą uwagę przykładam do funkcji i kontekstu.
+      {sierotki('Z wykształcenia jestem graficzką i specjalistką ds. komunikacji. Dzięki doświadczeniu w pracy agencyjnej i jako freelancer opiekuję się pełnym procesem twórczym. W projektowaniu komunikacji największą uwagę przykładam do funkcji i kontekstu.')}
     </p>
 
     <div class="blok">
@@ -44,7 +43,8 @@ const narzedzia = [
     grid-template-columns: repeat(12, 1fr);
     column-gap: 1.5rem;
     row-gap: 2.5rem;
-    padding-top: var(--odstep-sekcji);
+    /* Więcej powietrza nad i pod sekcją oraz po bokach (tekst nie dochodzi do krawędzi siatki) */
+    padding-block: calc(var(--odstep-sekcji) * 1.25) calc(var(--odstep-sekcji) * 0.75);
   }
 
   .lead {
@@ -57,7 +57,7 @@ const narzedzia = [
   }
 
   .szczegoly {
-    grid-column: 9 / -1;
+    grid-column: 9 / span 3;
     display: grid;
     gap: 2rem;
     align-content: start;
