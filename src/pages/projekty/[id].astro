@@ -1,0 +1,308 @@
+---
+// Podstrona projektu: /projekty/<nazwa-pliku>/
+// Powstaje automatycznie dla każdego projektu, który ma w pliku .md pole „plansze”.
+// Treść (tytuł, opis, plansze) edytujesz w src/content/projekty/<nazwa>.md, nie tutaj.
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Uklad from '../../layouts/Uklad.astro';
+import Naglowek from '../../components/Naglowek.astro';
+import Stopka from '../../components/Stopka.astro';
+
+export async function getStaticPaths() {
+  const projekty = await getCollection('projekty', (p) => Boolean(p.data.plansze?.length));
+  return projekty.map((projekt) => ({ params: { id: projekt.id }, props: { projekt } }));
+}
+
+const { projekt } = Astro.props;
+const { data } = projekt;
+const { Content } = await render(projekt);
+---
+
+<Uklad tytul={`${data.tytul} – Aleksandra Polańska`} opis={`${data.typ}. ${data.zakres}`}>
+  <Naglowek />
+  <main id="tresc" class="projekt kontener">
+    <header class="glowka">
+      <a class="powrot" href="/#projekty">Wszystkie projekty</a>
+      <h1 class="tytul">{data.tytul}</h1>
+
+      <dl class="meta">
+        <div class="meta-typ">
+          <dt>Typ</dt>
+          <dd>{data.typ}</dd>
+        </div>
+        <div class="meta-zakres">
+          <dt>Zakres</dt>
+          <dd>{data.zakres}</dd>
+        </div>
+        {
+          data.rok && (
+            <div class="meta-rok">
+              <dt>Rok</dt>
+              <dd>{data.rok}</dd>
+            </div>
+          )
+        }
+      </dl>
+    </header>
+
+    <section class="opis" aria-label="Opis projektu">
+      {data.haslo && <p class="haslo">{data.haslo}</p>}
+      <div class="tekst">
+        <Content />
+      </div>
+    </section>
+
+    <div class="plansze">
+      {
+        data.plansze?.map((plansza) => (
+          <figure class="plansza">
+            {plansza.wideo ? (
+              plansza.petla ? (
+                // Krótka animacja: gra sama (wyciszona) tylko na ekranie; skrypt wideo.ts
+                // dodaje pauzę i wyłącza autoodtwarzanie przy prefers-reduced-motion
+                <div class="film" style={`--proporcje: ${plansza.proporcje ?? '16 / 9'}`}>
+                  <video
+                    data-petla
+                    src={plansza.wideo}
+                    poster={plansza.plakat}
+                    aria-label={plansza.alt}
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                  />
+                  <button class="pauza" type="button" data-pauza hidden>
+                    Zatrzymaj animację
+                  </button>
+                </div>
+              ) : (
+                // Zwykły film: rusza dopiero po kliknięciu, z dźwiękiem i paskiem sterowania
+                <div class="film" style={`--proporcje: ${plansza.proporcje ?? '16 / 9'}`}>
+                  <video
+                    src={plansza.wideo}
+                    poster={plansza.plakat}
+                    aria-label={plansza.alt}
+                    controls
+                    playsinline
+                    preload="metadata"
+                  />
+                </div>
+              )
+            ) : (
+              plansza.obraz && (
+                // Plansza odsłania się pikselowo, gdy wjedzie na ekran (jak okładki na stronie głównej)
+                <div
+                  class="piksele"
+                  data-piksele="przewijanie"
+                  style={plansza.proporcje ? `--proporcje: ${plansza.proporcje}` : undefined}
+                >
+                  {/* Plansze mają 3200 px: ekrany Retina dostają wersję 2400/3200, więc krawędzie są ostre */}
+                  <Image
+                    src={plansza.obraz}
+                    alt={plansza.alt}
+                    widths={[800, 1200, 1600, 2400, 3200]}
+                    quality={85}
+                    sizes="(min-width: 1700px) 1600px, 94vw"
+                    loading="lazy"
+                  />
+                  <canvas aria-hidden="true" />
+                </div>
+              )
+            )}
+            {plansza.podpis && <figcaption>{plansza.podpis}</figcaption>}
+          </figure>
+        ))
+      }
+    </div>
+
+    <a class="dalej" href="/#projekty">Wszystkie projekty</a>
+  </main>
+  <Stopka />
+</Uklad>
+
+<script>
+  import '../../scripts/wideo.ts';
+</script>
+
+<style>
+  .projekt {
+    padding-top: clamp(2.5rem, 1.5rem + 4vw, 6rem);
+  }
+
+  /* ---------- Główka: powrót, tytuł, metryczka ---------- */
+  .powrot {
+    display: inline-block;
+    margin-bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
+    color: var(--szary);
+    font-size: var(--tekst-maly);
+    text-decoration: none;
+  }
+
+  .powrot:hover,
+  .powrot:focus-visible {
+    color: var(--czern);
+  }
+
+  .tytul {
+    max-width: 16ch;
+    font-size: clamp(2.5rem, 1.2rem + 5.2vw, 7rem);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  /* Metryczka w tej samej 12-kolumnowej siatce co lista projektów */
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 1.5rem;
+    row-gap: 1.25rem;
+    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--linia);
+  }
+
+  .meta-typ {
+    grid-column: 1 / span 3;
+  }
+
+  .meta-zakres {
+    grid-column: 4 / span 6;
+    max-width: 52ch;
+  }
+
+  .meta-rok {
+    grid-column: 12;
+    justify-self: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  dt {
+    margin-bottom: 0.25rem;
+    color: var(--szary);
+    font-size: var(--tekst-maly);
+  }
+
+  /* ---------- Opis: hasło po lewej, tekst po prawej ---------- */
+  .opis {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 1.5rem;
+    row-gap: 2rem;
+    padding-block: clamp(4rem, 2.5rem + 6vw, 9rem);
+  }
+
+  .haslo {
+    grid-column: 1 / span 5;
+    font-size: var(--lead);
+    font-weight: 450;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .tekst {
+    grid-column: 7 / span 6;
+    max-width: 60ch;
+  }
+
+  .tekst :global(p + p) {
+    margin-top: 1em;
+  }
+
+  /* ---------- Plansze ---------- */
+  .plansze {
+    display: grid;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+  }
+
+  .plansza {
+    max-width: 1600px;
+  }
+
+  /* ---------- Filmy: ta sama szerokość co plansze, szare tło do czasu wczytania ---------- */
+  .film {
+    position: relative;
+    aspect-ratio: var(--proporcje, 16 / 9);
+    background: var(--mgla);
+  }
+
+  .film video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Przycisk pauzy na zapętlonej animacji (wymóg dostępności: ruch dłuższy niż 5 s musi dać się zatrzymać) */
+  .pauza {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.5rem 0.875rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--czern);
+    color: var(--biel);
+    font: inherit;
+    font-size: var(--tekst-maly);
+    cursor: pointer;
+  }
+
+  .pauza:hover {
+    background: var(--grafit);
+  }
+
+  .pauza:focus-visible {
+    outline: 2px solid var(--czern);
+    outline-offset: 3px;
+  }
+
+  figcaption {
+    max-width: 80ch;
+    margin-top: 0.875rem;
+    color: var(--szary);
+    font-size: var(--tekst-maly);
+  }
+
+  /* ---------- Powrót na dole: duży, jak tytuł projektu na liście ---------- */
+  .dalej {
+    display: block;
+    margin-top: var(--odstep-sekcji);
+    padding-block: clamp(1.75rem, 1rem + 2.5vw, 3.25rem);
+    border-top: 1px solid var(--linia);
+    border-bottom: 1px solid var(--linia);
+    font-size: var(--tytul-projektu);
+    font-weight: 450;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-decoration: none;
+  }
+
+  .dalej:hover,
+  .dalej:focus-visible {
+    color: var(--szary);
+  }
+
+  /* ---------- Telefon i tablet: wszystko w jednej kolumnie ---------- */
+  @media (max-width: 899px) {
+    .meta-typ,
+    .meta-zakres {
+      grid-column: 1 / -1;
+    }
+
+    .meta-rok {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+
+    .haslo,
+    .tekst {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

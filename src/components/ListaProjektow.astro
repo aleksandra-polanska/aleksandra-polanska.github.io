@@ -1,0 +1,180 @@
+---
+// Lista projektów jednej sekcji. Treści projektów: src/content/projekty/*.md
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  id: string;
+  tytul: string;
+  sekcja: 'kampanie' | 'branding';
+}
+
+const { id, tytul, sekcja } = Astro.props;
+
+const projekty = (await getCollection('projekty', (p) => p.data.sekcja === sekcja)).sort(
+  (a, b) => a.data.kolejnosc - b.data.kolejnosc,
+);
+---
+
+<section id={id} class="sekcja kontener" aria-labelledby={`${id}-naglowek`}>
+  <h2 id={`${id}-naglowek`} class="naglowek-sekcji">
+    {tytul} <span class="licznik">({projekty.length})</span>
+  </h2>
+
+  <ul class="lista" data-lista-projektow>
+    {
+      projekty.map(({ id: idProjektu, data }) => {
+        // Projekt z planszami ma własną podstronę; pozostałe prowadzą (na razie) do Behance
+        const podstrona = Boolean(data.plansze?.length);
+        return (
+        <li class="wiersz" data-wiersz>
+          <a
+            class="link"
+            href={podstrona ? `/projekty/${idProjektu}/` : data.link}
+            target={podstrona ? undefined : '_blank'}
+            rel={podstrona ? undefined : 'noopener'}
+          >
+            <span class="tytul">{data.tytul}</span>
+            <span class="zakres">{data.zakres}</span>
+            <span class="typ">{data.typ}</span>
+            <span class="rok">{data.rok ?? ''}</span>
+            <span class="wizualnie-ukryte">
+              {podstrona ? ': zobacz projekt' : `: ${data.etykietaLinku} (otwiera się w nowej karcie)`}
+            </span>
+          </a>
+          {/* Okładka: na telefonie widoczna w wierszu, na desktopie pokazuje się przy kursorze */}
+          <figure class="piksele okladka" data-piksele="przewijanie">
+            <Image src={data.okladka} alt={data.alt} loading="lazy" />
+            <canvas aria-hidden="true" />
+          </figure>
+        </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  .sekcja {
+    padding-top: var(--odstep-sekcji);
+  }
+
+  .naglowek-sekcji {
+    font-size: var(--naglowek-sekcji);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    margin-bottom: 1.5rem;
+  }
+
+  .licznik {
+    color: var(--szary);
+    font-weight: 400;
+  }
+
+  .lista {
+    border-bottom: 1px solid var(--linia);
+  }
+
+  .wiersz {
+    border-top: 1px solid var(--linia);
+  }
+
+  .link {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 1.5rem;
+    row-gap: 0.5rem;
+    align-items: baseline;
+    padding-block: clamp(1.75rem, 1rem + 2.5vw, 3.25rem);
+    text-decoration: none;
+  }
+
+  .tytul {
+    grid-column: 1 / span 8;
+    font-size: var(--tytul-projektu);
+    font-weight: 450;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    transition: transform 0.3s steps(3);
+  }
+
+  .zakres {
+    grid-column: 1 / span 6;
+    grid-row: 2;
+    max-width: 52ch;
+    font-size: var(--tekst-maly);
+    color: var(--szary);
+  }
+
+  .typ {
+    grid-column: 9 / span 3;
+    color: var(--szary);
+  }
+
+  .rok {
+    grid-column: 12;
+    justify-self: end;
+    color: var(--szary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Hover (Dennis): tytuł przesuwa się o „piksel” siatki, reszta listy przygasa */
+  .lista:hover .wiersz:not(:hover) .tytul {
+    color: var(--szary);
+  }
+
+  .wiersz:hover .tytul,
+  .link:focus-visible .tytul {
+    transform: translateX(var(--piksel));
+  }
+
+  .okladka {
+    display: none;
+  }
+
+  /* Telefon i tablet: okładka w wierszu, bez podglądu przy kursorze */
+  @media (max-width: 899px), (hover: none) {
+    .link {
+      grid-template-columns: 1fr auto;
+      padding-bottom: 1rem;
+    }
+
+    .tytul,
+    .zakres,
+    .typ {
+      grid-column: 1 / -1;
+    }
+
+    .tytul {
+      grid-row: 1;
+    }
+
+    .typ {
+      grid-row: 2;
+    }
+
+    .zakres {
+      grid-row: 3;
+    }
+
+    .rok {
+      grid-row: 2;
+      grid-column: 2;
+    }
+
+    .okladka {
+      display: block;
+      margin-bottom: 2rem;
+    }
+
+    .lista:hover .wiersz:not(:hover) .tytul {
+      color: inherit;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tytul {
+      transition: none;
+    }
+  }
+</style>

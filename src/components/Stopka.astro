@@ -1,0 +1,224 @@
+---
+// Stopka / kontakt na grafitowym tle.
+// Górna krawędź jest prosta, ale gdy zbliżysz do niej kursor, „wyrastają” z niej piksele
+// (kolumny kwadratów 16 px), które po chwili opadają z powrotem.
+// PODMIEŃ: prawdziwe adresy
+const email = 'PODMIEN@example.com';
+const linkedin = '#';
+---
+
+<footer id="kontakt" class="stopka" aria-labelledby="kontakt-naglowek">
+  <canvas class="krawedz" data-krawedz aria-hidden="true"></canvas>
+
+  <div class="tlo kontener">
+    <h2 id="kontakt-naglowek" class="haslo">
+      Zróbmy razem coś fajnego <span class="usmiech">ツ</span>
+    </h2>
+
+    <div class="dane">
+      <p class="zaproszenie">Pozostańmy w kontakcie</p>
+      <ul class="linki">
+        <li><a href={`mailto:${email}`}>{email}</a></li>
+        <li><a href={linkedin}>LinkedIn</a></li>
+      </ul>
+    </div>
+
+    <p class="prawa">© 2026 Aleksandra Polańska</p>
+  </div>
+</footer>
+
+<style>
+  .stopka {
+    position: relative;
+    margin-top: var(--odstep-sekcji);
+    color: var(--biel);
+  }
+
+  /* Warstwa z pikselami tuż nad prostą krawędzią stopki */
+  .krawedz {
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    width: 100%;
+    height: 96px;
+    pointer-events: none;
+    image-rendering: pixelated;
+  }
+
+  .tlo {
+    background: var(--grafit);
+    padding-top: clamp(3rem, 2rem + 4vw, 6rem);
+    padding-bottom: 2rem;
+    display: grid;
+    gap: clamp(2.5rem, 2rem + 3vw, 5rem);
+  }
+
+  .haslo {
+    font-size: clamp(2.25rem, 1.2rem + 4.2vw, 5.5rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  /* Znak ツ pochodzi z innego fontu (Instrument Sans go nie ma): bez ściśniętych odstępów */
+  .usmiech {
+    letter-spacing: 0;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .dane {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem 3rem;
+    font-size: var(--lead);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .zaproszenie {
+    color: var(--szary-na-grafit);
+  }
+
+  .linki {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+
+  .linki a {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+
+  .linki a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .prawa {
+    font-size: var(--tekst-maly);
+    color: var(--szary-na-grafit);
+  }
+</style>
+
+<script>
+  // ---------- Pikselowa krawędź stopki reagująca na kursor ----------
+  // Tylko na urządzeniach z myszką i bez „ograniczenia ruchu”. W pozostałych przypadkach krawędź zostaje prosta.
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-krawedz]');
+  const stopka = canvas?.parentElement;
+  const zMyszka = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const ruchOgraniczony = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canvas && stopka && zMyszka && !ruchOgraniczony) {
+    const ctx = canvas.getContext('2d')!;
+    const KRATKA = 16; // wielkość piksela
+    const MAKS = 4; // najwyższa kolumna (w kratkach)
+    const ZASIEG_X = 260; // jak szeroko wokół kursora rosną piksele
+    const ZASIEG_Y = 220; // jak blisko krawędzi musi być kursor
+    const TAKT = 45; // ms między „klatkami” (schodkowy ruch)
+
+    let kolumny = 0;
+    let wysokosc: number[] = []; // obecna wysokość kolumn (w kratkach)
+    let cel: number[] = []; // docelowa wysokość
+    let szum: number[] = []; // losowość, żeby krawędź była „poszarpana”
+    let latajace: number[] = []; // pojedyncze piksele oderwane nad kolumną
+    let kolor = '#1a1a1a';
+    let widoczna = false;
+    let petla = 0;
+
+    const losujSzum = () => {
+      szum = Array.from({ length: kolumny }, () => Math.random() * 3 - 1.5);
+      latajace = Array.from({ length: kolumny }, () => Math.random());
+    };
+
+    const dopasuj = () => {
+      const { width } = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(KRATKA * (MAKS + 2) * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      kolumny = Math.ceil(width / KRATKA);
+      wysokosc = new Array(kolumny).fill(0);
+      cel = new Array(kolumny).fill(0);
+      losujSzum();
+      kolor = getComputedStyle(document.documentElement).getPropertyValue('--grafit').trim() || kolor;
+      rysuj();
+    };
+
+    const rysuj = () => {
+      const h = KRATKA * (MAKS + 2);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = kolor;
+      for (let i = 0; i < kolumny; i++) {
+        const k = wysokosc[i];
+        if (k <= 0) continue;
+        ctx.fillRect(i * KRATKA, h - k * KRATKA, KRATKA, k * KRATKA);
+        // Co któraś kolumna „gubi” piksel, który wisi kratkę wyżej (efekt rozsypania)
+        if (latajace[i] > 0.62) {
+          ctx.fillRect(i * KRATKA, h - (k + 2) * KRATKA, KRATKA, KRATKA);
+        }
+      }
+    };
+
+    // Jeden krok animacji: każda kolumna rośnie lub opada o jedną kratkę
+    const krok = () => {
+      let ruch = false;
+      for (let i = 0; i < kolumny; i++) {
+        if (wysokosc[i] < cel[i]) {
+          wysokosc[i]++;
+          ruch = true;
+        } else if (wysokosc[i] > cel[i]) {
+          wysokosc[i]--;
+          ruch = true;
+        }
+      }
+      rysuj();
+      petla = ruch ? window.setTimeout(krok, TAKT) : 0;
+    };
+
+    const uruchom = () => {
+      if (!petla) petla = window.setTimeout(krok, TAKT);
+    };
+
+    const ustawCel = (x: number | null, y: number | null) => {
+      const krawedzY = stopka.getBoundingClientRect().top;
+      const odleglosc = y === null ? Infinity : Math.abs(y - krawedzY);
+      const bliskosc = Math.max(0, 1 - odleglosc / ZASIEG_Y);
+      for (let i = 0; i < kolumny; i++) {
+        if (x === null || bliskosc === 0) {
+          cel[i] = 0;
+          continue;
+        }
+        const dx = Math.abs(i * KRATKA + KRATKA / 2 - x);
+        const sila = Math.max(0, 1 - dx / ZASIEG_X) * bliskosc;
+        cel[i] = sila < 0.05 ? 0 : Math.max(0, Math.min(MAKS, Math.round(sila * MAKS + szum[i])));
+      }
+      uruchom();
+    };
+
+    let ostatniaKolumna = -1;
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (!widoczna) return;
+        // Nowa „losowość” przy każdej zmianie kolumny pod kursorem: krawędź żyje
+        const kol = Math.floor(e.clientX / KRATKA);
+        if (kol !== ostatniaKolumna && Math.random() < 0.25) losujSzum();
+        ostatniaKolumna = kol;
+        ustawCel(e.clientX, e.clientY);
+      },
+      { passive: true },
+    );
+    document.documentElement.addEventListener('pointerleave', () => ustawCel(null, null));
+
+    new IntersectionObserver(([wpis]) => {
+      widoczna = wpis.isIntersecting;
+      if (!widoczna) ustawCel(null, null);
+    }).observe(stopka);
+
+    window.addEventListener('resize', dopasuj);
+    dopasuj();
+  }
+</script>

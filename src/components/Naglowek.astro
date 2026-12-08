@@ -1,0 +1,91 @@
+---
+// Nawigacja przypięta u góry strony.
+// Na stronie głównej linki przewijają do sekcji; na podstronach projektów prowadzą na stronę główną.
+const glowna = Astro.url.pathname === '/';
+const przedrostek = glowna ? '' : '/';
+const linki = [
+  { href: `${przedrostek}#o-mnie`, tekst: 'O mnie' },
+  { href: `${przedrostek}#projekty`, tekst: 'Projekty' },
+  { href: '#kontakt', tekst: 'Kontakt' }, // stopka z kontaktem jest na każdej stronie
+];
+---
+
+<header class="naglowek kontener">
+  <!-- „Portfolio” przenosi na górę strony -->
+  <a class="logo" href={glowna ? '#' : '/'}>Portfolio</a>
+  <nav aria-label="Główna">
+    <ul>
+      {linki.map((l) => <li><a href={l.href}>{l.tekst}</a></li>)}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .naglowek {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+    padding-block: 1.25rem;
+    background: var(--biel);
+  }
+
+  .logo {
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  nav a {
+    position: relative;
+  }
+
+  /* Podkreślenie z „pikseli”: kreska z kwadratów 4 px, rośnie od lewej */
+  nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s steps(6);
+  }
+
+  nav a:hover::after,
+  nav a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  @media (max-width: 640px) {
+    .naglowek {
+      padding-block: 0.875rem;
+    }
+
+    ul {
+      gap: 0.25rem 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    nav a::after {
+      transition: none;
+    }
+  }
+</style>

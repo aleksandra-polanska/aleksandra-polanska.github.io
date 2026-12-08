@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<!-- PODMIEŃ: placeholder, zamień na prawdziwe zdjęcie (JPG/PNG) i zaktualizuj ścieżkę w pliku projektu -->
+<defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e6e6"/><stop offset="1" stop-color="#8f8f8f"/></linearGradient></defs>
+<rect width="1600" height="1200" fill="url(#t)"/>
+<circle cx="811" cy="980" r="513" fill="#3d3d3d"/><circle cx="822" cy="1125" r="154" fill="#3d3d3d"/><rect x="1015" y="499" width="300" height="407" fill="#6e6e6e"/><circle cx="217" cy="536" r="232" fill="#6e6e6e"/><rect x="506" y="148" width="266" height="446" fill="#3d3d3d"/><circle cx="1498" cy="762" r="465" fill="#3d3d3d"/><rect x="986" y="204" width="585" height="577" fill="#1a1a1a"/>
+<rect x="32" y="1112" width="348" height="56" fill="#000"/>
+<text x="56" y="1149" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#fff">Okładka: Żywe Granie</text>
+</svg>

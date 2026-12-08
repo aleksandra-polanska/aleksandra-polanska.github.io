@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<!-- PODMIEŃ: placeholder, zamień na prawdziwe zdjęcie (JPG/PNG) i zaktualizuj ścieżkę w pliku projektu -->
+<defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e6e6"/><stop offset="1" stop-color="#8f8f8f"/></linearGradient></defs>
+<rect width="1600" height="1200" fill="url(#t)"/>
+<rect x="1186" y="435" width="373" height="558" fill="#3d3d3d"/><rect x="481" y="514" width="253" height="660" fill="#f5f5f5"/><circle cx="963" cy="1107" r="511" fill="#3d3d3d"/><circle cx="308" cy="474" r="471" fill="#c4c4c4"/><circle cx="798" cy="31" r="411" fill="#f5f5f5"/><rect x="566" y="13" width="403" height="223" fill="#f5f5f5"/><circle cx="793" cy="874" r="512" fill="#6e6e6e"/>
+<rect x="32" y="1112" width="273" height="56" fill="#000"/>
+<text x="56" y="1149" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#fff">Okładka: Levi’s</text>
+</svg>

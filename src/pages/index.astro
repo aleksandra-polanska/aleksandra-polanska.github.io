@@ -1,0 +1,56 @@
+---
+// Strona główna: składa wszystkie sekcje w całość
+import Uklad from '../layouts/Uklad.astro';
+import Naglowek from '../components/Naglowek.astro';
+import Hero from '../components/Hero.astro';
+import OMnie from '../components/OMnie.astro';
+import ListaProjektow from '../components/ListaProjektow.astro';
+import Stopka from '../components/Stopka.astro';
+---
+
+<Uklad
+  tytul="Aleksandra Polańska – graphic & video designer, content creator"
+  opis="Portfolio Aleksandry Polańskiej: kampanie kreatywne, branding, motion design, wideo i Generative AI."
+>
+  <Naglowek />
+  <main id="tresc">
+    <Hero />
+    <OMnie />
+    <!-- Projekty: cel linku „Projekty” w menu -->
+    <div id="projekty">
+      <ListaProjektow id="kampanie" tytul="Kampanie kreatywne & strategia" sekcja="kampanie" />
+      <ListaProjektow id="branding" tytul="Branding, motion & grafika" sekcja="branding" />
+    </div>
+  </main>
+  <Stopka />
+
+  <!-- Podgląd okładki przy kursorze (desktop). Ozdobnik: okładki mają też swoje <img> z opisem w liście. -->
+  <div class="podglad" data-podglad data-widoczny="nie" aria-hidden="true">
+    <div class="piksele">
+      <img src="data:," alt="" />
+      <canvas></canvas>
+    </div>
+  </div>
+</Uklad>
+
+<style>
+  .podglad {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    width: clamp(280px, 26vw, 420px);
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .podglad[data-widoczny='nie'] {
+    visibility: hidden;
+  }
+
+  @media (max-width: 899px), (hover: none) {
+    .podglad {
+      display: none;
+    }
+  }
+</style>

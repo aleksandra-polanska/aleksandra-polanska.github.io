@@ -1,0 +1,34 @@
+---
+// Wspólny układ strony: <head>, font, style globalne, skrypt pikseli.
+import '@fontsource-variable/instrument-sans';
+import '../styles/globalne.css';
+
+interface Props {
+  tytul: string;
+  opis: string;
+}
+
+const { tytul, opis } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tytul}</title>
+    <meta name="description" content={opis} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <!-- Klasa „js” pozwala ukryć zdjęcia przed pikselowym odsłonięciem tylko wtedy, gdy JS działa -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#tresc">Przejdź do treści</a>
+    <slot />
+    <script>
+      import '../scripts/piksele.ts';
+    </script>
+  </body>
+</html>
