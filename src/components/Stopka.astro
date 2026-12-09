@@ -75,7 +75,8 @@ const cv = encodeURI('/cv/Aleksandra Polańska CV.pdf'.normalize('NFC'));
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-end;
+    /* Przycisk na środku wysokości hasła (gdy stoją w jednym rzędzie) */
+    align-items: center;
     gap: 1.75rem 3rem;
   }
 
@@ -131,6 +132,20 @@ const cv = encodeURI('/cv/Aleksandra Polańska CV.pdf'.normalize('NFC'));
   .cv:focus-visible {
     outline: 2px solid var(--biel);
     outline-offset: 4px;
+  }
+
+  /* Komputer: większy przycisk, w proporcji do hasła obok; schodki na rogach też większe */
+  @media (min-width: 900px) {
+    .cv {
+      --p: 6px;
+      padding: 1.25rem 2.25rem;
+      font-size: clamp(1.125rem, 0.75rem + 0.6vw, 1.375rem);
+    }
+
+    .cv:hover,
+    .cv:focus-visible {
+      --p: 10px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

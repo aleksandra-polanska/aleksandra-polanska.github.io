@@ -9,8 +9,8 @@ rok: 2024
 okladka: ../../assets/projekty/fit-me-up/okladka-bilbordy.png
 alt: "Dwa plakaty Fit Me Up na ogrodzeniu w mieście: dziewczyna w okularach-kwiatkach z hasłem „Shop online like a pro” i uśmiechnięta kobieta z hasłem „Try on clothes online and look fabulous”"
 link: "https://www.behance.net/gallery/218046389/FIT-ME-UP-Explainer-animation-logo"
-# Hasło = tłumaczenie tekstu z plakatu
-haslo: "Przymierzaj ubrania online i wyglądaj zjawiskowo."
+# Hasło = napis z przypinek
+haslo: "Looking good, girl."
 plansze:
   # 1. Film promocyjny (explainer), z muzyką, włączany kliknięciem
   - wideo: /wideo/fit-me-up/explainer.mp4
@@ -26,6 +26,6 @@ plansze:
     alt: "Animacja logo Fit Me Up: czarny napis „fit me up” z dwiema dłońmi układającymi ramkę na limonkowym tle"
 ---
 
-Pomysł na FIT ME UP wyrósł z pytania: jak uprościć zakupy, tworząc wyjątkową funkcję, i jak pokazać ją w animacji produktowej?
+Pomysł na FIT ME UP zrodził się z pytania: jak uprościć zakupy, tworząc wyjątkową funkcję, i jak pokazać ją w animacji produktowej?
 
-Aplikacja pozwala przymierzać ubrania po wgraniu własnych zdjęć. Animacja podkreśla jej najważniejszą zaletę i pokazuje, jak upraszcza zakupy online: znalezienie idealnie dopasowanych ubrań staje się łatwiejsze i przyjemniejsze.
+Aplikacja sprawia, że kupowanie online jest łatwiejsze i przyjemniejsze, a promocyjna animacja ma na celu pokazać jej funkcjonalność.

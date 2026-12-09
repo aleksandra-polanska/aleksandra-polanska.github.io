@@ -12,8 +12,7 @@ link: "https://www.behance.net/gallery/216095287/ZYWE-GRANIE-Propozycja-renaming
 haslo: "Mężczyźni nam wybaczą."
 plansze:
   - obraz: ../../assets/projekty/zywe-granie/plansza-wizualizacje.png
-    alt: "Wizualizacje renamingu Żywe Granie: logo Żywe Granie 2024 na czerwonym zdjęciu z koncertu, bilbord z artystami i nowym logo, zestawienie nazw Żywiec Męskie Granie i Żywe Granie, okładka płyty z winylem, płócienna torba i czarna koszulka z logo Żywe Granie."
-    podpis: "* Oryginalne materiały festiwalu Męskie Granie 2024 (zdjęcia artystów na bilbordzie i okładce płyty) nie są mojego autorstwa. Zostały użyte wyłącznie jako mockup do wizualizacji idei renamingu."
+    alt: "Wizualizacje renamingu Żywe Granie: logo Żywe Granie 2024 na czerwonym zdjęciu z koncertu, bilbord z artystami i nowym logo, zestawienie nazw Żywiec Męskie Granie i Żywe Granie, okładka płyty z winylem, płócienna torba i czarna koszulka z logo Żywe Granie. Na dole dopisek: oryginalne materiały festiwalu Męskie Granie 2024 (zdjęcia artystów na bilbordzie i okładce płyty) nie są mojego autorstwa, posłużyły tylko jako mockup."
   - obraz: ../../assets/projekty/zywe-granie/plansza-strategia.png
     alt: "Plansza strategii komunikacji Żywe Granie. Cel: zmienić Męskie Granie w imprezę, która nie kojarzy się tylko z mężczyznami ze względu na nazwę. Strategia: wprowadzić zmianę nazwy i zachować wewnętrzną spójność marki. Tabela barier, zadań komunikacyjnych i kanałów w trzech obszarach: Living, Looking, Buying, oraz efekt renamingu: rozumienie, odczucia i siła perswazji."
 ---

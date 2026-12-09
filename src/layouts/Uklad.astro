@@ -18,8 +18,8 @@ const { tytul, opis } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tytul}</title>
     <meta name="description" content={opis} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <!-- Strona bez własnej ikony: pusty wpis, żeby przeglądarka nie szukała /favicon.ico (błąd 404 w konsoli) -->
+    <link rel="icon" href="data:," />
     <meta name="generator" content={Astro.generator} />
     <!-- Klasa „js” pozwala ukryć zdjęcia przed pikselowym odsłonięciem tylko wtedy, gdy JS działa -->
     <script is:inline>document.documentElement.classList.add('js');</script>

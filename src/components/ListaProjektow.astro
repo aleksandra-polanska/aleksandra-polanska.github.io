@@ -142,9 +142,13 @@ const projekty = (await getCollection('projekty', (p) => p.data.sekcja === sekcj
     }
 
     .tytul,
-    .zakres,
-    .typ {
+    .zakres {
       grid-column: 1 / -1;
+    }
+
+    /* Typ w lewej kolumnie, rok w prawej: długi typ zawija się zamiast wchodzić pod rok */
+    .typ {
+      grid-column: 1;
     }
 
     .tytul {
@@ -171,6 +175,13 @@ const projekty = (await getCollection('projekty', (p) => p.data.sekcja === sekcj
 
     .lista:hover .wiersz:not(:hover) .tytul {
       color: inherit;
+    }
+  }
+
+  /* Ekran dotykowy: po stuknięciu „hover” zostaje przyklejony, więc tytuł się nie przesuwa */
+  @media (hover: none) {
+    .wiersz:hover .tytul {
+      transform: none;
     }
   }
 
